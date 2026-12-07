@@ -43,17 +43,17 @@ https://github.com/GeiserX/docker-templates
 | [Web Mirror](https://github.com/GeiserX/web-mirror) | `drumsergio/web-mirror` | Mirror webpages for offline access |
 | [akou](https://github.com/GeiserX/akou) | `drumsergio/akou` | Self-hosted transcription server with speaker labels and an OpenAI-compatible endpoint |
 
-## Support this project
+## Useful tools & discounts
 
-Some links below are referral links — using them supports this project at no extra cost to you.
+If you want to run these containers somewhere other than your Unraid box:
 
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): up to 20% off your first 12+ month plan, for a VPS for the same containers when they need to run off your Unraid box.
-- [Railway](https://railway.com?referralCode=QfZlHJ): $20 credit when you upgrade to a paid plan, to run one of these images with no server to look after.
-- [Webdock](https://webdock.io/?via=d447af): EU-hosted VPS servers for a small Docker host.
-- More offers: [geiserx.github.io/referrals](https://geiserx.github.io/referrals/).
-- [CashPilot](https://github.com/GeiserX/CashPilot) runs passive-income apps on hardware you already have. What it earns depends on your country, ISP and hardware.
+- **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Docker-ready Linux VPS for the same containers; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
+- **[Webdock](https://webdock.io/?via=d447af)** — EU-hosted VPS servers for a small Docker host.
+- **[Railway](https://railway.com?referralCode=QfZlHJ)** — run one of these images with no server to look after; **$20 credit** when you upgrade to a paid plan.
+- **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
-A star on GitHub helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
 
 ## License
 
