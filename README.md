@@ -45,8 +45,9 @@ https://github.com/GeiserX/docker-templates
 
 ## Useful tools & discounts
 
-If you want to run these containers somewhere other than your Unraid box:
+These pair well with the templates, on your own Unraid server or somewhere else:
 
+- **[Unraid](https://unraid.net/pricing?via=b4de8c)** — the NAS and Docker/VM OS these templates are built for; add this repository once and every image installs from the Community Applications tab.
 - **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Docker-ready Linux VPS for the same containers; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
 - **[Webdock](https://webdock.io/?via=d447af)** — EU-hosted VPS servers for a small Docker host.
 - **[Railway](https://railway.com?referralCode=QfZlHJ)** — run one of these images with no server to look after; **$20 credit** when you upgrade to a paid plan.
