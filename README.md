@@ -25,9 +25,9 @@ https://github.com/GeiserX/docker-templates
 | [Telegram Archive Viewer](https://github.com/GeiserX/Telegram-Archive) | `drumsergio/telegram-archive-viewer` | Web viewer for Telegram Archive backups |
 | [Duplicacy CLI Cron](https://github.com/GeiserX/duplicacy-cli-cron) | `drumsergio/duplicacy-cli-cron` | Duplicacy CLI with cron-scheduled S3 backups |
 | [Audio Transcode Watcher](https://github.com/GeiserX/audio-transcode-watcher) | `drumsergio/audio-transcoder` | FFmpeg audio transcoding (FLAC to ALAC/MP3/AAC) |
-| [CashPilot](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot` | Passive income orchestrator (UI) |
-| [CashPilot Worker](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot-worker` | Passive income container manager (worker) |
-| [CashPilot Socket Proxy](https://github.com/GeiserX/CashPilot) | `codeswhat/sockguard` | Filtered Docker socket for the CashPilot worker (install before the worker) |
+| [CashPilotClub](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot` | Passive income orchestrator (UI) |
+| [CashPilotClub Worker](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot-worker` | Passive income container manager (worker) |
+| [CashPilotClub Socket Proxy](https://github.com/GeiserX/CashPilot) | `codeswhat/sockguard` | Filtered Docker socket for the CashPilotClub worker (install before the worker) |
 | [Way-CMS](https://github.com/GeiserX/Way-CMS) | `drumsergio/way-cms` | Static website CMS with live editor |
 | [Paperless Telegram Bot](https://github.com/GeiserX/paperless-telegram-bot) | `drumsergio/paperless-telegram-bot` | Telegram bot for Paperless-NGX |
 | [Quality Gate Encoder](https://github.com/GeiserX/quality-gate-encoder) (formerly Jellyfin Encoder) | `drumsergio/quality-gate-encoder` | Video transcoding for Jellyfin with HW acceleration |
@@ -51,7 +51,7 @@ These pair well with the templates, on your own Unraid server or somewhere else:
 - **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Docker-ready Linux VPS for the same containers; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
 - **[Webdock](https://webdock.io/?via=d447af)** — EU-hosted VPS servers for a small Docker host.
 - **[Railway](https://railway.com?referralCode=QfZlHJ)** — run one of these images with no server to look after; **$20 credit** when you upgrade to a paid plan.
-- **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
+- **[CashPilotClub](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
 - More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
 <sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
