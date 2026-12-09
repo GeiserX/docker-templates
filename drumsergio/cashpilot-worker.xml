@@ -1,17 +1,8 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>cashpilot-worker</Name>
-  <!-- :latest is DELIBERATE here, and only here.
-       Everywhere else in this project pins a major.minor series, because
-       SECURITY.md is right that a floating tag makes what you are running
-       unknowable. Community Applications is the exception: CA is how unraid
-       users receive updates at all, and a template pinned to 1.19 leaves every
-       CA user on 1.19 until the template itself is re-published. That trades
-       "unknowable version" for "silently frozen version", which is worse for
-       an app whose whole job is to keep earning.
-       Decided 2026-08-07. Do not "fix" this to a pinned tag without changing
-       how CA users are meant to upgrade. See CashPilot-3c2n. -->
-  <Repository>drumsergio/cashpilot-worker:latest</Repository>
+  <!-- Release automation updates this exact tag. See unraid/README.md for the Community Applications mirror. -->
+  <Repository>drumsergio/cashpilot-worker:3.6.0</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/cashpilot-worker</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -41,7 +32,7 @@ More info: https://github.com/GeiserX/CashPilot</Overview>
   <Config Name="Worker Port" Target="8081" Default="8081" Mode="tcp" Description="Port for the worker mini-UI and API" Type="Port" Display="always" Required="true" Mask="false"/>
   <Config Name="Filtered socket" Target="/run/cashpilot-docker" Default="/var/run/cashpilot-docker" Mode="rw" Description="The folder where cashpilot-socket-proxy serves the filtered Docker socket. Use the same host folder as the proxy. Never mount /var/run/docker.sock here." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Docker host" Target="DOCKER_HOST" Default="unix:///run/cashpilot-docker/docker.sock" Mode="" Description="How the worker reaches Docker: the proxy's filtered socket. Leave as is." Type="Variable" Display="advanced" Required="true" Mask="false"/>
-  <Config Name="Proxy policy fingerprint" Target="CASHPILOT_PROXY_POLICY" Default="cfffb1b41a4c3891" Mode="" Description="The fingerprint that the policy command in the cashpilot-socket-proxy Overview prints. The worker compares it with its own image and says when the proxy needs a newer policy." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Proxy policy fingerprint" Target="CASHPILOT_PROXY_POLICY" Default="bf36af85a1e0f393" Mode="" Description="The fingerprint that the policy command in the cashpilot-socket-proxy Overview prints. The worker compares it with its own image and says when the proxy needs a newer policy." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Proxy bind mounts" Target="CASHPILOT_PROXY_BIND_MOUNTS" Default="" Mode="" Description="The same comma-separated list as the proxy's Allowed bind mounts, so the worker can say what to set before the proxy refuses a host-folder bind. Leave empty for none." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/cashpilot-worker" Mode="rw" Description="Worker configuration and state persistence" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="TZ" Target="TZ" Default="America/New_York" Mode="" Description="Timezone (e.g. America/New_York, Europe/London)" Type="Variable" Display="always" Required="false" Mask="false"/>
