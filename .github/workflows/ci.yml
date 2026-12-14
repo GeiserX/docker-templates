@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate CashPilot Unraid templates (Matrix rows 10, 14)
+      - name: Validate CashPilot Unraid templates
         run: |
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
@@ -35,7 +35,8 @@ jobs:
           assert not [c for c in worker.findall("Config") if c.attrib.get("Type") == "Port"]
           assert "-p 127.0.0.1:8081:8081" in worker.findtext("ExtraParams", "")
           w_cfg = {c.attrib["Target"]: c.attrib for c in worker.findall("Config")}
-          assert w_cfg["CASHPILOT_EARNER_SECRETS"]["Default"] == "file"
+          assert w_cfg["CASHPILOT_EARNER_SECRETS"]["Default"] == "env"
+          assert "CASHPILOT_COMPOSE_DIR" not in w_cfg
 
           proxy = ET.parse("drumsergio/cashpilot-socket-proxy.xml").getroot()
           assert proxy.findtext("Repository", "").startswith("drumsergio/cashpilot-socket-proxy:")
