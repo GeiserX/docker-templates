@@ -21,8 +21,8 @@ https://github.com/GeiserX/docker-templates
 | Template | Image | Description |
 |----------|-------|-------------|
 | [GenieACS](https://github.com/GeiserX/genieacs-container) | `drumsergio/genieacs` | TR-069 (CWMP) Auto Configuration Server |
-| [Telegram Archive](https://github.com/GeiserX/Telegram-Archive) | `drumsergio/telegram-archive` | Automated Telegram message & media backup |
-| [Telegram Archive Viewer](https://github.com/GeiserX/Telegram-Archive) | `drumsergio/telegram-archive-viewer` | Web viewer for Telegram Archive backups |
+| [Archive-TG](https://github.com/GeiserX/Telegram-Archive) | `drumsergio/telegram-archive` | Automated Telegram message & media backup |
+| [Archive-TG Viewer](https://github.com/GeiserX/Telegram-Archive) | `drumsergio/telegram-archive-viewer` | Web viewer for Archive-TG backups |
 | [Duplicacy CLI Cron](https://github.com/GeiserX/duplicacy-cli-cron) | `drumsergio/duplicacy-cli-cron` | Duplicacy CLI with cron-scheduled S3 backups |
 | [Audio Transcode Watcher](https://github.com/GeiserX/audio-transcode-watcher) | `drumsergio/audio-transcoder` | FFmpeg audio transcoding (FLAC to ALAC/MP3/AAC) |
 | [CashPilotClub](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot` | Passive income orchestrator (UI) |
