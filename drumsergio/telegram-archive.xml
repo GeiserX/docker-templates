@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>telegram-archive</Name>
-  <Repository>drumsergio/telegram-archive:latest</Repository>
+  <Repository>drumsergio/telegram-archive:9</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/telegram-archive</Registry>
   <Network>bridge</Network>
   <PostArgs>python -m telegram_archive schedule</PostArgs>
@@ -16,9 +16,11 @@ This is the backup container. For browsing archived messages, install the [b]Tel
 [br][br]&#xD;
 [b]Log in to Telegram before the first start.[/b] Telegram sends a code that has to be typed back, and this container has no terminal attached, so run the image once by hand from the Unraid terminal with the same paths and credentials:&#xD;
 [br]&#xD;
-docker run -it --rm -v /mnt/user/appdata/telegram-archive/session:/data/session -v /mnt/user/appdata/telegram-archive/backups:/data/backups -e TELEGRAM_API_ID=... -e TELEGRAM_API_HASH=... -e TELEGRAM_PHONE=+15550100000 drumsergio/telegram-archive:latest python -m telegram_archive auth&#xD;
+docker run -it --rm -v /mnt/user/appdata/telegram-archive/session:/data/session -v /mnt/user/appdata/telegram-archive/backups:/data/backups -e TELEGRAM_API_ID=... -e TELEGRAM_API_HASH=... -e TELEGRAM_PHONE=+15550100000 drumsergio/telegram-archive:9 python -m telegram_archive auth&#xD;
 [br][br]&#xD;
 The image runs as UID 1000, and Docker creates a missing folder as root, so create the two folders and chown them to 1000:1000 first. Full walkthrough: https://geiserx.github.io/Telegram-Archive/getting-started/unraid/&#xD;
+[br][br]&#xD;
+[b]Pinned to version 9.[/b] Version 10 is a rewrite and never installs by itself: you move to it by changing the tag.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/Telegram-Archive</Overview>
   <Category>Backup: Network:Messenger</Category>
