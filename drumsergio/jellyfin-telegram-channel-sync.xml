@@ -1,28 +1,42 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>jellyfin-telegram-channel-sync</Name>
-  <Repository>drumsergio/jellytelegram-sync:latest</Repository>
-  <Registry>https://hub.docker.com/r/drumsergio/jellytelegram-sync</Registry>
+  <Repository>drumsergio/jellyfin-telegram-channel-sync:1.3.2</Repository>
+  <Registry>https://hub.docker.com/r/drumsergio/jellyfin-telegram-channel-sync</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/jellyfin-telegram-channel-sync/issues</Support>
   <Project>https://github.com/GeiserX/jellyfin-telegram-channel-sync</Project>
-  <Overview>Automatically syncs Jellyfin user access with Telegram channel membership. Users are disabled when leaving the channel and re-enabled when rejoining. Supports multi-ID mapping (multiple Telegram accounts per Jellyfin user) with SQLite persistence and safety thresholds.&#xD;
+  <Overview>Keeps Jellyfin accounts in step with a Telegram channel. When a linked person leaves the channel, their Jellyfin account is disabled after a grace period, and it is enabled again when they come back. A Telegram bot tells the owner what happened and takes commands. One Jellyfin account can have several Telegram accounts.&#xD;
 [br][br]&#xD;
-[b]Requires:[/b] Telegram API credentials from my.telegram.org and a Jellyfin API key.&#xD;
+[b]It also disables unused accounts:[/b] by default, an account not used for 365 days is disabled. Set Inactive Days to 0 to switch that off, and list the accounts it must never touch in Exempt Users.&#xD;
+[br][br]&#xD;
+[b]You need:[/b] a Telegram API ID and hash from my.telegram.org, a bot token from @BotFather, your numeric Telegram ID and a Jellyfin API key. The bot must be an admin of the channel, and your own Telegram account must be able to list its members.&#xD;
+[br][br]&#xD;
+[b]Before the first start,[/b] log in to Telegram once from the Unraid terminal, with your own values: docker run -it --rm -e TELEGRAM_API_ID=... -e TELEGRAM_API_HASH=... -e TELEGRAM_BOT_TOKEN=... -v /mnt/user/appdata/jellyfin-telegram-sync:/app/data drumsergio/jellyfin-telegram-channel-sync:1.3.2 python -m app.login&#xD;
+[br][br]&#xD;
+[b]Then:[/b] it starts in dry-run mode and changes nothing. Link each person with the bot's /link command, check what it reports, and send /dryrun off.&#xD;
+[br][br]&#xD;
+[b]Coming from the old jellytelegram-sync image (0.x):[/b] keep the same data folder, which is migrated at the first start. Add the bot token and owner ID, and do the login step above.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/jellyfin-telegram-channel-sync</Overview>
   <Category>MediaApp:Video Network:Management</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/jellyfin-telegram-channel-sync.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/jellyfin-telegram-channel-sync.png</Icon>
   <ExtraSearchTerms>jellyfin telegram sync users access control membership</ExtraSearchTerms>
-  <Requires>Telegram API credentials and Jellyfin API key</Requires>
-  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/jellyfin-telegram-sync" Mode="rw" Description="SQLite database and Telegram session files" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Requires>Telegram API credentials, a Telegram bot token and a Jellyfin API key</Requires>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/jellyfin-telegram-sync" Mode="rw" Description="SQLite database and both Telegram session files. Keep it private." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Telegram API ID" Target="TELEGRAM_API_ID" Default="" Mode="" Description="Telegram API ID from my.telegram.org" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Telegram API Hash" Target="TELEGRAM_API_HASH" Default="" Mode="" Description="Telegram API hash from my.telegram.org" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Telegram Bot Token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Bot token from @BotFather, for the owner commands and notices" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Owner ID" Target="OWNER_ID" Default="" Mode="" Description="Your numeric Telegram user ID. Only this account can command the bot." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Telegram Channel" Target="TELEGRAM_CHANNEL" Default="" Mode="" Description="Telegram channel ID (numeric, e.g. -1001234567890)" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Jellyfin URL" Target="JELLYFIN_URL" Default="http://jellyfin:8096" Mode="" Description="Jellyfin server URL" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Jellyfin API Key" Target="JELLYFIN_API_KEY" Default="" Mode="" Description="Jellyfin API key" Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Safety Threshold" Target="THRESHOLD_ENTRIES" Default="5" Mode="" Description="Minimum channel members to prevent accidental mass-disabling" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Safety Threshold" Target="THRESHOLD_ENTRIES" Default="5" Mode="" Description="The /unknown command of the bot refuses to answer if Telegram returns fewer members than this. Set it a little below the size of your channel. It does not limit the sync." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Dry Run" Target="DRY_RUN" Default="true" Mode="" Description="true = report only, change no account. Set to false, or send /dryrun off to the bot, when the links look right." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Exempt Users" Target="EXEMPT_USERS" Default="" Mode="" Description="Jellyfin usernames that are never disabled, separated by commas" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Grace Hours" Target="GRACE_HOURS" Default="72" Mode="" Description="Hours a member may be missing before the account is disabled" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Inactive Days" Target="INACTIVE_DAYS" Default="365" Mode="" Description="Disable an account not used for this many days (0 = never)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Sync Interval" Target="SCRIPT_INTERVAL" Default="3600" Mode="" Description="Sync interval in seconds (default: 1 hour)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

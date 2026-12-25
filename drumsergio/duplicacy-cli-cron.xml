@@ -1,15 +1,21 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>duplicacy-cli-cron</Name>
-  <Repository>drumsergio/duplicacy-cli-cron:latest</Repository>
+  <Repository>drumsergio/duplicacy-cli-cron:3.3.0.1</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/duplicacy-cli-cron</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/duplicacy-cli-cron/issues</Support>
   <Project>https://github.com/GeiserX/duplicacy-cli-cron</Project>
-  <Overview>Duplicacy CLI with automated cron-scheduled backups to two independent S3-compatible storage endpoints for cross-site redundancy. Supports daily, weekly, and monthly backup schedules with parallel threading, Shoutrrr notifications, and configurable retention policies.&#xD;
+  <Overview>Duplicacy CLI with cron-scheduled backups to S3-compatible storage (Garage, MinIO, Backblaze and others). Runs daily, weekly and monthly jobs with parallel threads, Shoutrrr notifications and retention rules.&#xD;
 [br][br]&#xD;
-Alpine-based, multi-arch (amd64/arm64/armv7). Designed to back up Unraid shares to S3 storage (Garage, MinIO, Backblaze, etc.).&#xD;
+Alpine-based, for amd64 and arm64.&#xD;
+[br][br]&#xD;
+[b]The container backs up nothing until you finish the setup:[/b] (1) set the endpoint, bucket and credentials below; (2) initialise each folder with config-s3.sh; (3) add one small script per folder to the daily cron folder. The steps are in https://github.com/GeiserX/duplicacy-cli-cron/blob/v3.3.0.1/docs/getting-started.md&#xD;
+[br][br]&#xD;
+[b]This template sets up one S3 server, so you get one copy.[/b] For a second copy, back up to another server as well, and test a restore from each one.&#xD;
+[br][br]&#xD;
+[b]Credentials go by storage name.[/b] This template has the three variables for a storage called appdata. For another storage, add DUPLICACY_&lt;STORAGENAME&gt;_S3_ID, DUPLICACY_&lt;STORAGENAME&gt;_S3_SECRET and DUPLICACY_&lt;STORAGENAME&gt;_PASSWORD. Keep a copy of the password: a backup cannot be restored without it.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/duplicacy-cli-cron</Overview>
   <Category>Backup:</Category>
@@ -17,15 +23,21 @@ More info: https://github.com/GeiserX/duplicacy-cli-cron</Overview>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/duplicacy-cli-cron.png</Icon>
   <ExtraSearchTerms>duplicacy backup s3 cron deduplication redundancy</ExtraSearchTerms>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/duplicacy-cli-cron/config" Mode="rw" Description="Duplicacy configuration and scripts" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Cron Jobs" Target="/etc/periodic" Default="/mnt/user/appdata/duplicacy-cli-cron/periodic" Mode="rw" Description="Cron job scripts (daily, weekly, monthly)" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Data to Back Up" Target="/local_shares" Default="/mnt/user" Mode="ro" Description="Source data directories to back up (read-only)" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Boot USB" Target="/boot_usb" Default="/boot" Mode="ro" Description="Unraid boot USB for backup (read-only, optional)" Type="Path" Display="always" Required="false" Mask="false"/>
-  <Config Name="Primary S3 Endpoint" Target="ENDPOINT_1" Default="" Mode="" Description="Primary S3 endpoint URL" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="Secondary S3 Endpoint" Target="ENDPOINT_2" Default="" Mode="" Description="Secondary S3 endpoint URL for redundancy" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Cron Jobs" Target="/etc/periodic" Default="/mnt/user/appdata/duplicacy-cli-cron/periodic" Mode="rw" Description="Cron job scripts, in the subfolders daily, weekly and monthly. Create the ones you use." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data to Back Up" Target="/local_shares" Default="" Mode="rw" Description="Folder to back up, for example /mnt/user/appdata. Must be read/write: Duplicacy keeps a .duplicacy folder inside each folder it backs up. The container runs as root and can change everything in here, so choose the smallest folder that holds what you back up." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Boot USB" Target="/boot_usb" Default="" Mode="rw" Description="Optional: enter /boot to back up the Unraid boot USB too. This gives the container write access to it, because Duplicacy keeps a .duplicacy folder in it." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="S3 Endpoint" Target="ENDPOINT_1" Default="" Mode="" Description="S3 endpoint as host:port, without http:// (e.g. 192.168.1.100:9000). config-s3.sh connects over plain HTTP; for an HTTPS endpoint, change minio:// to minios:// in it." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="S3 Bucket" Target="BUCKET" Default="" Mode="" Description="S3 bucket name" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="S3 Region" Target="REGION" Default="garage" Mode="" Description="S3 region identifier" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="Daily Schedule" Target="CRON_DAILY" Default="0 2 * * *" Mode="" Description="Cron expression for daily backups" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Machine Name" Target="HOST" Default="Tower" Mode="" Description="Name of this server. It is part of the storage path and appears in notifications: do not change it after the first backup." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="S3 Access Key (appdata)" Target="DUPLICACY_APPDATA_S3_ID" Default="" Mode="" Description="S3 access key for the storage named appdata" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="S3 Secret Key (appdata)" Target="DUPLICACY_APPDATA_S3_SECRET" Default="" Mode="" Description="S3 secret key for the storage named appdata" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Encryption Password (appdata)" Target="DUPLICACY_APPDATA_PASSWORD" Default="" Mode="" Description="Encryption password for the storage named appdata. Keep a copy: a restore needs it." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Daily Schedule" Target="CRON_DAILY" Default="0 2 * * *" Mode="" Description="Cron expression for the daily jobs, or off" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Weekly Schedule" Target="CRON_WEEKLY" Default="0 3 * * 6" Mode="" Description="Cron expression for the weekly jobs (prune), or off" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Monthly Schedule" Target="CRON_MONTHLY" Default="0 5 1 * *" Mode="" Description="Cron expression for the monthly jobs (integrity check), or off" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Threads" Target="DUPLICACY_THREADS" Default="4" Mode="" Description="Number of parallel upload threads" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Max Runtime (hours)" Target="MAX_RUNTIME_HOURS" Default="71" Mode="" Description="If the previous backup is still running after this many hours, the next scheduled run stops it and starts again. Before that, the next run is skipped." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Notification URL" Target="SHOUTRRR_URL" Default="" Mode="" Description="Shoutrrr notification URL for backup alerts" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="TZ" Target="TZ" Default="America/New_York" Mode="" Description="Timezone" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

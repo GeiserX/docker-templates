@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>paperless-telegram-bot</Name>
-  <Repository>drumsergio/paperless-telegram-bot:latest</Repository>
+  <Repository>drumsergio/paperless-telegram-bot:0.8.0</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/paperless-telegram-bot</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -9,7 +9,7 @@
   <Project>https://github.com/GeiserX/paperless-telegram-bot</Project>
   <Overview>Telegram bot for managing your Paperless-NGX document archive. Upload documents by sending files or photos, search your archive, tag documents, and organize your inbox — all from Telegram without accessing the web UI.&#xD;
 [br][br]&#xD;
-Features health check endpoint, user whitelisting, and auto-detection of inbox tags.&#xD;
+Only the Telegram users you list can use the bot, and it does not start without that list. Finds your inbox tag by itself and has a health check endpoint.&#xD;
 [br][br]&#xD;
 [b]Requires a running Paperless-NGX instance and a Telegram bot token.[/b]&#xD;
 [br][br]&#xD;
@@ -23,7 +23,10 @@ More info: https://github.com/GeiserX/paperless-telegram-bot</Overview>
   <Config Name="Bot Token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Telegram bot token from @BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Paperless URL" Target="PAPERLESS_URL" Default="http://paperless:8000" Mode="" Description="Paperless-NGX instance URL" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Paperless Token" Target="PAPERLESS_TOKEN" Default="" Mode="" Description="Paperless-NGX API authentication token" Type="Variable" Display="always" Required="true" Mask="true"/>
-  <Config Name="Allowed Users" Target="TELEGRAM_ALLOWED_USERS" Default="" Mode="" Description="Comma-separated Telegram user IDs (empty = open access)" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Public URL" Target="PAPERLESS_PUBLIC_URL" Default="" Mode="" Description="User-facing Paperless URL for clickable links (defaults to PAPERLESS_URL)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Allowed Users" Target="TELEGRAM_ALLOWED_USERS" Default="" Mode="" Description="Telegram user IDs that may use the bot, separated by commas. The bot does not start without at least one." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Public URL" Target="PAPERLESS_PUBLIC_URL" Default="http://paperless:8000" Mode="" Description="Paperless address that opens on your phone or PC, used for the links in the chat. Change it to your own." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Max Results" Target="MAX_SEARCH_RESULTS" Default="10" Mode="" Description="Maximum search results to display" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Inbox Tag" Target="INBOX_TAG" Default="" Mode="" Description="Name of the inbox tag. Empty = find it automatically." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Remove Inbox Tag" Target="REMOVE_INBOX_ON_DONE" Default="true" Mode="" Description="Remove the inbox tag when you finish with a document" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Upload Timeout" Target="UPLOAD_TASK_TIMEOUT" Default="300" Mode="" Description="Seconds to wait for Paperless to process an upload" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

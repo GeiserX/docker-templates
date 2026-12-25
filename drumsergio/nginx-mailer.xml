@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>nginx-mailer</Name>
-  <Repository>drumsergio/nginx-mailer:latest</Repository>
+  <Repository>drumsergio/nginx-mailer:1.0.2</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/nginx-mailer</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -9,7 +9,7 @@
   <Project>https://github.com/GeiserX/nginx-mailer</Project>
   <Overview>Lightweight nginx-based container (~35MB) for serving static websites with an integrated contact form that sends emails via SMTP. Single container runs both nginx and a Go API backend via supervisord. Includes optional Cloudflare Turnstile CAPTCHA integration.&#xD;
 [br][br]&#xD;
-Multi-arch (amd64/arm64). Perfect for personal or portfolio sites that need a simple contact form without a full backend.&#xD;
+The image is for amd64 only. Perfect for personal or portfolio sites that need a simple contact form without a full backend.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/nginx-mailer</Overview>
   <Category>Network:Web Tools:</Category>
@@ -24,6 +24,7 @@ More info: https://github.com/GeiserX/nginx-mailer</Overview>
   <Config Name="SMTP User" Target="SMTP_USER" Default="" Mode="" Description="SMTP username" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="SMTP Password" Target="SMTP_PASSWORD" Default="" Mode="" Description="SMTP password" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="From Email" Target="SMTP_FROM" Default="" Mode="" Description="Sender email address" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="From Name" Target="SMTP_FROM_NAME" Default="" Mode="" Description="Sender name shown in the emails (optional)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Contact Email" Target="CONTACT_EMAIL" Default="" Mode="" Description="Recipient email for contact form submissions" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="Turnstile Secret" Target="CLOUDFLARE_TURNSTILE_SECRET_KEY" Default="" Mode="" Description="Cloudflare Turnstile CAPTCHA secret key (optional)" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Turnstile Secret" Target="CLOUDFLARE_TURNSTILE_SECRET_KEY" Default="" Mode="" Description="Cloudflare Turnstile secret key (optional). If empty, the form has no CAPTCHA check." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

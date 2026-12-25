@@ -28,19 +28,19 @@ https://github.com/GeiserX/docker-templates
 | [CashPilotClub](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot` | Passive income orchestrator (UI) |
 | [CashPilotClub Worker](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot-worker` | Passive income container manager (worker) |
 | [CashPilotClub Socket Proxy](https://github.com/GeiserX/CashPilot) | `codeswhat/sockguard` | Filtered Docker socket for the CashPilotClub worker (install before the worker) |
-| [Way-CMS](https://github.com/GeiserX/Way-CMS) | `drumsergio/way-cms` | Static website CMS with live editor |
+| [Way-CMS](https://github.com/GeiserX/Way-CMS) | `drumsergio/way-cms` | Editor for the files of a static website, with live preview |
 | [Paperless Telegram Bot](https://github.com/GeiserX/paperless-telegram-bot) | `drumsergio/paperless-telegram-bot` | Telegram bot for Paperless-NGX |
 | [Quality Gate Encoder](https://github.com/GeiserX/quality-gate-encoder) (formerly Jellyfin Encoder) | `drumsergio/quality-gate-encoder` | Video transcoding for Jellyfin with HW acceleration |
 | [Nginx Mailer](https://github.com/GeiserX/nginx-mailer) | `drumsergio/nginx-mailer` | Static sites with SMTP contact form |
 | [Telegram Delay Channel Cloner](https://github.com/GeiserX/telegram-delay-channel-cloner) (archived) | `drumsergio/telegram-delay-channel-cloner` | Delayed Telegram channel relay bot |
 | [LynxPrompt](https://github.com/GeiserX/LynxPrompt) | `drumsergio/lynxprompt` | AI config management platform |
 | [Telegram slskd Local Bot](https://github.com/GeiserX/telegram-slskd-local-bot) | `drumsergio/telegram-slskd-local-bot` | Telegram bot for Soulseek/slskd music |
-| [Jellyfin Telegram Channel Sync](https://github.com/GeiserX/jellyfin-telegram-channel-sync) | `drumsergio/jellytelegram-sync` | Sync Jellyfin user access with Telegram |
-| [vettarr](https://github.com/GeiserX/vettarr) | `drumsergio/vettarr` | Media request triage: rules, review, delivery to qBittorrent, Radarr, Sonarr or Seerr (replaces Media Triage) |
+| [Jellyfin Telegram Channel Sync](https://github.com/GeiserX/jellyfin-telegram-channel-sync) | `drumsergio/jellyfin-telegram-channel-sync` | Sync Jellyfin user access with Telegram |
+| [vettarr](https://github.com/GeiserX/vettarr) | `drumsergio/vettarr` | Checks Seerr requests for films and series against your household's rules, then approves, declines or asks you (replaces Media Triage) |
 | [Pumperly](https://github.com/GeiserX/Pumperly) | `drumsergio/pumperly` | Fuel price & EV route planner |
-| [Duplicacy Exporter](https://github.com/GeiserX/duplicacy-exporter) | `ghcr.io/geiserx/duplicacy-exporter` | Prometheus exporter for Duplicacy metrics |
-| [Wayback-Diff](https://github.com/GeiserX/Wayback-Diff) (formerly Website-Diff) | `drumsergio/website-diff` | Web page comparison with Wayback Machine support |
-| [Web Mirror](https://github.com/GeiserX/web-mirror) | `drumsergio/web-mirror` | Mirror webpages for offline access |
+| [Duplicacy Exporter](https://github.com/GeiserX/duplicacy-exporter) | `drumsergio/duplicacy-exporter` | Prometheus exporter for Duplicacy metrics |
+| [Wayback-Diff](https://github.com/GeiserX/Wayback-Diff) (formerly Website-Diff) | `drumsergio/wayback-diff` | Web page comparison with Wayback Machine support |
+| [Web Mirror](https://github.com/GeiserX/web-mirror) | `drumsergio/web-mirror` | Script to save a website for offline reading; you edit it for your site |
 | [akou](https://github.com/GeiserX/akou) | `drumsergio/akou` | Self-hosted transcription server with speaker labels and an OpenAI-compatible endpoint |
 
 ## Useful tools & discounts

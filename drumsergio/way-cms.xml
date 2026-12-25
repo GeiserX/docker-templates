@@ -1,29 +1,33 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>way-cms</Name>
-  <Repository>drumsergio/way-cms:latest</Repository>
+  <Repository>drumsergio/way-cms:2.0.23</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/way-cms</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/Way-CMS/issues</Support>
   <Project>https://github.com/GeiserX/Way-CMS</Project>
-  <Overview>Simple self-hosted CMS for editing HTML and CSS files with real-time preview. Edit your static website files through a clean web interface with syntax highlighting, auto-backups, and session management. No database required — works directly with your HTML files.&#xD;
+  <Overview>Simple self-hosted CMS to edit the HTML and CSS files of a static website, with syntax highlighting, live preview and automatic backups. It works on the files directly, with no database.&#xD;
 [br][br]&#xD;
-Supports single-tenant (one website) and multi-tenant (multiple projects) modes. Built with Flask and nginx.&#xD;
+[b]This container is only the editor.[/b] It does not publish the website. To serve it, run a web server such as nginx on the same website folder.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/Way-CMS</Overview>
+[b]Set your own password.[/b] Session Key must also be set, or you are logged out at random. Generate one with: openssl rand -hex 32&#xD;
+[br][br]&#xD;
+Can also manage several websites (multi-tenant mode), which needs more settings: see the docs. The image is for amd64 only. More info: https://github.com/GeiserX/Way-CMS</Overview>
   <Category>Productivity: Network:Web</Category>
   <WebUI>http://[IP]:[PORT:5000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/way-cms.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/way-cms.png</Icon>
   <ExtraSearchTerms>cms html editor website static site content management</ExtraSearchTerms>
-  <Config Name="CMS Admin Port" Target="5000" Default="5001" Mode="tcp" Description="CMS admin interface port" Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Website Port" Target="80" Default="8080" Mode="tcp" Description="Public website port (nginx)" Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="CMS Admin Port" Target="5000" Default="5001" Mode="tcp" Description="Port of the editor" Type="Port" Display="always" Required="true" Mask="false"/>
   <Config Name="Website Files" Target="/var/www/html" Default="/mnt/user/appdata/way-cms/website" Mode="rw" Description="Website HTML/CSS files" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Backups" Target="/.way-cms-backups" Default="/mnt/user/appdata/way-cms/backups" Mode="rw" Description="Auto-backup storage" Type="Path" Display="always" Required="false" Mask="false"/>
   <Config Name="Admin Password" Target="CMS_PASSWORD" Default="" Mode="" Description="Admin password for the CMS interface" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Session Key" Target="SECRET_KEY" Default="" Mode="" Description="Signs the login sessions. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Admin Username" Target="CMS_USERNAME" Default="admin" Mode="" Description="Admin username" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Website URL" Target="WEBSITE_URL" Default="" Mode="" Description="Live website URL (shown in CMS header)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Website Name" Target="WEBSITE_NAME" Default="" Mode="" Description="Website name (shown in breadcrumb and backups)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Read Only Mode" Target="READ_ONLY_MODE" Default="false" Mode="" Description="Disable editing (view-only mode)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Session Timeout" Target="SESSION_TIMEOUT_MINUTES" Default="1440" Mode="" Description="Minutes until a login expires" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Automatic Backups" Target="AUTO_BACKUP_ENABLED" Default="true" Mode="" Description="Back up the website files automatically" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

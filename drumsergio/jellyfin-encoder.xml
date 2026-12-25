@@ -1,29 +1,34 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>jellyfin-encoder</Name>
-  <Repository>drumsergio/quality-gate-encoder:latest</Repository>
+  <Repository>drumsergio/quality-gate-encoder:1.5.29</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/quality-gate-encoder</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/quality-gate-encoder/issues</Support>
   <Project>https://github.com/GeiserX/quality-gate-encoder</Project>
-  <Overview>Monitors a media library and automatically transcodes videos to 720p in HEVC or AV1 codec with hardware acceleration (NVIDIA NVENC or Intel QSV). Creates symlinks for Jellyfin version management with configurable filename suffixes. Includes periodic cleanup of orphaned symlinks.&#xD;
+  <Overview>Watches a media library and transcodes videos to 720p in HEVC, H.264 or AV1 with hardware acceleration (NVIDIA NVENC or Intel QSV). It writes a link next to each original, so Jellyfin offers the 720p file in its Version menu. Links with no video behind them are cleaned up on a schedule.&#xD;
 [br][br]&#xD;
-[b]For NVIDIA GPU:[/b] Pass through the GPU runtime. [b]For Intel QSV:[/b] Map /dev/dri.&#xD;
+[b]NVIDIA:[/b] install the Nvidia-Driver plugin, add --runtime=nvidia to Extra Parameters, and add the variables NVIDIA_VISIBLE_DEVICES=all and NVIDIA_DRIVER_CAPABILITIES=all. [b]Intel:[/b] set HW Type to intel and add the device /dev/dri. [b]No GPU:[/b] set HW Acceleration to false.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/quality-gate-encoder</Overview>
+[b]Jellyfin:[/b] the links must point to a path Jellyfin can open. Set Link Target to the encoded folder as the Jellyfin container sees it, and map that folder in Jellyfin too.&#xD;
+[br][br]&#xD;
+The image is for amd64 only. More info: https://github.com/GeiserX/quality-gate-encoder</Overview>
   <Changes>### 2026.09.26&#xD;
 - Renamed to quality-gate-encoder. The image is now drumsergio/quality-gate-encoder; drumsergio/jellyfin-encoder gets the same releases until 2027-03-31.</Changes>
   <Category>MediaApp:Video</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/jellyfin-encoder.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/jellyfin-encoder.png</Icon>
   <ExtraSearchTerms>jellyfin transcode encode hevc av1 nvidia qsv ffmpeg video</ExtraSearchTerms>
-  <Config Name="Source Media" Target="/app/source" Default="/mnt/user/Multimedia/Movies" Mode="ro" Description="Original video files (read-only)" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Source Media" Target="/app/source" Default="/mnt/user/Multimedia/Movies" Mode="rw" Description="Original video files. Must be read/write: the links to the 720p versions are written next to the originals. The container can then also change or delete the originals, so map only the library you want encoded." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Encoded Output" Target="/app/destination" Default="/mnt/user/Multimedia/Movies-720p" Mode="rw" Description="Encoded output directory" Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="HW Acceleration" Target="ENABLE_HW_ACCEL" Default="true" Mode="" Description="Enable hardware-accelerated encoding" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Link Target" Target="SYMLINK_TARGET_PREFIX" Default="" Mode="" Description="The encoded output folder as Jellyfin sees it (e.g. /media/Movies-720p). Without the right path the Version menu does not show the 720p file." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="HW Acceleration" Target="ENABLE_HW_ACCEL" Default="true" Mode="" Description="Use the GPU for encoding. Set to false for CPU encoding." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="HW Type" Target="HW_ENCODING_TYPE" Default="nvidia" Mode="" Description="Hardware encoder type: nvidia or intel" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Codec" Target="ENCODING_CODEC" Default="hevc" Mode="" Description="Output codec: hevc or av1" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Codec" Target="ENCODING_CODEC" Default="hevc" Mode="" Description="Output codec: hevc, h264 or av1" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Quality" Target="ENCODING_QUALITY" Default="LOW" Mode="" Description="Encoding quality: LOW, MEDIUM, or HIGH" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Symlink Suffix" Target="SYMLINK_VERSION_SUFFIX" Default="- 720p" Mode="" Description="Filename suffix for Jellyfin version detection" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Cleanup Interval" Target="CLEANUP_INTERVAL_HOURS" Default="6" Mode="" Description="Hours between orphaned symlink cleanup" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Symlink Suffix" Target="SYMLINK_VERSION_SUFFIX" Default=" - 720p" Mode="" Description="Filename suffix that Jellyfin reads as a version. Keep the space at the start." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Cleanup Interval" Target="CLEANUP_INTERVAL_HOURS" Default="6" Mode="" Description="Hours between cleanups of links with no video behind them" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Scan Interval" Target="POLL_INTERVAL" Default="60" Mode="" Description="Seconds between scans of the source folder" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Minimum Free Space" Target="DEST_MIN_FREE_GB" Default="0" Mode="" Description="Pause encoding when the output disk has less free space than this, in GB (0 = off)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
