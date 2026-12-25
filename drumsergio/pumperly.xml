@@ -1,17 +1,19 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>pumperly</Name>
-  <Repository>drumsergio/pumperly:latest</Repository>
+  <Repository>drumsergio/pumperly:1.25.6</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/pumperly</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/pumperly/issues</Support>
   <Project>https://github.com/GeiserX/pumperly</Project>
-  <Overview>Open-source fuel price comparison and EV route planner with real-time prices across 36 countries. Combines route planning with fuel stations and EV chargers, featuring detour calculation and "cheapest within N minutes" filtering. Multi-language (16 languages), multi-currency.&#xD;
+  <Overview>Open-source map of fuel prices and EV chargers with a route planner. It lists the stations along your route with their price and the minutes a stop adds, and plans the cheapest places to fill up. Live prices from 21 countries with no key, and from two more with a free key. 17 languages, 37 currencies.&#xD;
 [br][br]&#xD;
-[b]Requires PostgreSQL with PostGIS extension.[/b] Optional Valhalla (routing) and Photon (geocoding) containers for full functionality.&#xD;
+[b]Requires PostgreSQL with the PostGIS extension[/b] (for example the postgis/postgis image). The database tables are created and updated each time the container starts; that is what the post arguments do. The first migration enables PostGIS, so the database user must be allowed to do that.&#xD;
 [br][br]&#xD;
-[b]Note:[/b] Full setup with Valhalla tiles requires ~300 GB disk and ~24 GB RAM during tile building.&#xD;
+Prices appear a few minutes after the first start. [b]Optional:[/b] a Valhalla container for routes and a Photon container for address search. Without them the map works, but route planning and address search do not.&#xD;
+[br][br]&#xD;
+[b]Note:[/b] Valhalla and Photon for most of Europe need about 300 GB of disk, and about 24 GB of RAM while the tiles are built.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/pumperly</Overview>
   <Category>Tools: Productivity:</Category>
@@ -19,13 +21,20 @@ More info: https://github.com/GeiserX/pumperly</Overview>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/pumperly.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/pumperly.png</Icon>
   <ExtraSearchTerms>fuel gas petrol price compare route planner ev charger station</ExtraSearchTerms>
+  <PostArgs>sh -c "node migrate.mjs &amp;&amp; exec node server.js"</PostArgs>
   <Requires>PostgreSQL with PostGIS extension</Requires>
   <Config Name="Web UI Port" Target="3000" Default="3000" Mode="tcp" Description="Pumperly web interface port" Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Database URL" Target="DATABASE_URL" Default="postgresql://pumperly:password@postgres:5432/pumperly" Mode="" Description="PostgreSQL connection string (PostGIS required)" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="postgresql://pumperly:password@postgres:5432/pumperly" Mode="" Description="PostgreSQL connection string (PostGIS required)" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="Default Country" Target="PUMPERLY_DEFAULT_COUNTRY" Default="ES" Mode="" Description="Default country for initial map view (ISO code)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Enabled Countries" Target="PUMPERLY_ENABLED_COUNTRIES" Default="" Mode="" Description="Comma-separated ISO codes to enable (empty = all)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Default Fuel" Target="PUMPERLY_DEFAULT_FUEL" Default="" Mode="" Description="Default fuel type for price display" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Valhalla URL" Target="VALHALLA_URL" Default="" Mode="" Description="Valhalla routing engine URL (optional)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Photon URL" Target="PHOTON_URL" Default="" Mode="" Description="Photon geocoding service URL (optional)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="EV Enabled" Target="PUMPERLY_EV_ENABLED" Default="1" Mode="" Description="Enable EV charger data scraping" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="EV Enabled" Target="PUMPERLY_EV_ENABLED" Default="1" Mode="" Description="Collect EV charger data (1 = on, 0 = off). Most countries also need the Open Charge Map key." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Open Charge Map Key" Target="PUMPERLY_OCM_API_KEY" Default="" Mode="" Description="Free key for EV chargers in most countries (openchargemap.org)" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Mapa REVE Key" Target="PUMPERLY_REVE_API_KEY" Default="" Mode="" Description="Key for the official EV charger registry of Spain" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Tankerkoenig Key" Target="TANKERKOENIG_API_KEY" Default="" Mode="" Description="Free key for fuel prices in Germany" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="fuelprices.dk Key" Target="FUELPRICES_DK_API_KEY" Default="" Mode="" Description="Free key for fuel prices in Denmark" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="NSW FuelCheck Key" Target="NSW_FUEL_API_KEY" Default="" Mode="" Description="Key for fuel prices in New South Wales, Australia" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="NSW FuelCheck Secret" Target="NSW_FUEL_API_SECRET" Default="" Mode="" Description="Secret that goes with the NSW FuelCheck key" Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

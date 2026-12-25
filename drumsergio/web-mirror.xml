@@ -1,20 +1,25 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>web-mirror</Name>
-  <Repository>drumsergio/web-mirror:latest</Repository>
+  <Repository>drumsergio/web-mirror:1.0.4</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/web-mirror</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/web-mirror/issues</Support>
   <Project>https://github.com/GeiserX/web-mirror</Project>
-  <Overview>Mirror any webpage to a local server for offline access. Uses Playwright and BeautifulSoup to crawl and download web pages, including video content, with link rewriting for local browsing.&#xD;
+  <Overview>Saves a copy of a website to a local folder, to read it offline. It uses Playwright and BeautifulSoup to download the pages, their files and videos, and rewrites the links.&#xD;
 [br][br]&#xD;
-Pair with an nginx container to serve the mirrored content locally.&#xD;
+[b]This is a script you adapt, not a ready-made app.[/b] As published, it points to a placeholder address and saves nothing useful.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/web-mirror</Overview>
+[b]Before the first start,[/b] get the script in the Unraid terminal: mkdir -p /mnt/user/appdata/web-mirror &amp;&amp; curl -fL https://raw.githubusercontent.com/GeiserX/web-mirror/v1.0.4/src/main2.py -o /mnt/user/appdata/web-mirror/main2.py Then edit that file: replace https://www.place.holder with the address of your site everywhere, and set the pages to save in get_sitemap().&#xD;
+[br][br]&#xD;
+It runs once and stops. Start it again to refresh the copy. To browse the copy, run a web server such as nginx on the data folder.&#xD;
+[br][br]&#xD;
+The image is for amd64 only. More info: https://github.com/GeiserX/web-mirror</Overview>
   <Category>Network:Web Tools:</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/web-mirror.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/web-mirror.png</Icon>
   <ExtraSearchTerms>web mirror offline download crawler scraper archive webpage</ExtraSearchTerms>
   <Config Name="Data Directory" Target="/data" Default="/mnt/user/appdata/web-mirror/data" Mode="rw" Description="Directory to store mirrored web pages and assets" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Script" Target="/app/src/main2.py" Default="/mnt/user/appdata/web-mirror/main2.py" Mode="ro" Description="Your edited copy of the script. It must exist before the first start (see the overview)." Type="Path" Display="always" Required="true" Mask="false"/>
 </Container>
