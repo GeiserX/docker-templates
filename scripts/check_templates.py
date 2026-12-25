@@ -157,19 +157,43 @@ def platforms(registry, manifest):
     return {(entry.get("os"), entry.get("architecture")) for entry in entries}
 
 
+def docker_hub_tag(repo, tag):
+    """Return (digest, platforms) of a Docker Hub tag, or (None, None) if there is none.
+
+    Docker Hub allows 100 anonymous manifest reads per hour and address, and GitHub's
+    runners share addresses. Its tag API is outside that limit.
+    """
+    url = f"https://hub.docker.com/v2/repositories/{repo}/tags/{tag}"
+    status, _, body = fetch(url)
+    if status == 404:
+        return None, None
+    if status != 200:
+        raise Unchecked(f"hub.docker.com: HTTP {status}")
+    answer = parse_json(body, url)
+    if not answer.get("images"):
+        raise Unchecked("hub.docker.com: no platforms in the answer")
+    return answer.get("digest"), {(i.get("os"), i.get("architecture")) for i in answer["images"]}
+
+
 def check_image(image):
     """Raise Broken or Unchecked unless the image can be pulled for linux/amd64."""
     host, repo, tag, digest = split_image(image)
     registry = Registry(host, repo)
     # With a tag and a digest, Docker pulls the digest, but a tag that is gone is stale too.
     for reference in filter(None, (tag or None if digest else tag or "latest", digest)):
-        manifest = registry.get(f"manifests/{reference}")
-        if manifest is None:
-            raise Broken(f"{reference} does not exist")
-        found = platforms(registry, manifest)
+        if host == "registry-1.docker.io" and reference != digest:
+            tag_digest, found = docker_hub_tag(repo, reference)
+        else:
+            tag_digest = None
+            manifest = registry.get(f"manifests/{reference}")
+            found = None if manifest is None else platforms(registry, manifest)
+        if found is None:
+            raise Broken(f"{reference} does not exist, or is not public")
         if PLATFORM not in found:
             names = ", ".join(sorted(f"{o}/{a}" for o, a in found if o != "unknown"))
             raise Broken(f"{reference} has no linux/amd64 build (it has: {names or 'none'})")
+        if digest and tag_digest == digest:
+            return  # the tag and the digest are the same image
 
 
 def check_template(path):
