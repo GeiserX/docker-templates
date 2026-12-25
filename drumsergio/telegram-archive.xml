@@ -6,8 +6,8 @@
   <Network>bridge</Network>
   <PostArgs>python -m telegram_archive schedule</PostArgs>
   <Privileged>false</Privileged>
-  <Support>https://github.com/GeiserX/Telegram-Archive/issues</Support>
-  <Project>https://github.com/GeiserX/Telegram-Archive</Project>
+  <Support>https://github.com/GeiserX/Archive-TG/issues</Support>
+  <Project>https://github.com/GeiserX/Archive-TG</Project>
   <Overview>Archive-TG (formerly Telegram-Archive). Automated Telegram backup service that periodically archives messages and media from your chats, groups, and channels. Uses Telethon for scheduled exports with optional real-time message listening. Supports SQLite or PostgreSQL, media deduplication, and configurable retention.&#xD;
 [br][br]&#xD;
 This is the backup container. For browsing archived messages, install the [b]Archive-TG Viewer[/b] container separately.&#xD;
@@ -18,11 +18,11 @@ This is the backup container. For browsing archived messages, install the [b]Arc
 [br]&#xD;
 docker run -it --rm -v /mnt/user/appdata/telegram-archive/session:/data/session -v /mnt/user/appdata/telegram-archive/backups:/data/backups -e TELEGRAM_API_ID=... -e TELEGRAM_API_HASH=... -e TELEGRAM_PHONE=+15550100000 drumsergio/telegram-archive:9 python -m telegram_archive auth&#xD;
 [br][br]&#xD;
-The image runs as UID 1000, and Docker creates a missing folder as root, so create the two folders and chown them to 1000:1000 first. Full walkthrough: https://geiserx.github.io/Telegram-Archive/getting-started/unraid/&#xD;
+The image runs as UID 1000, and Docker creates a missing folder as root, so create the two folders and chown them to 1000:1000 first. Full walkthrough: https://geiserx.github.io/Archive-TG/getting-started/unraid/&#xD;
 [br][br]&#xD;
 [b]Pinned to version 9.[/b] Version 10 is a rewrite and never installs by itself: you move to it by changing the tag.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/Telegram-Archive</Overview>
+More info: https://github.com/GeiserX/Archive-TG</Overview>
   <Category>Backup: Network:Messenger</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/telegram-archive.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/telegram-archive.png</Icon>
