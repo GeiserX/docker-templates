@@ -13,7 +13,7 @@ Ideal for a music library: keep the lossless originals and generate smaller vers
 [br][br]&#xD;
 [b]Before the first start:[/b] create the config file, or Unraid makes a folder with that name and the app stops with an error. In the Unraid terminal: mkdir -p /mnt/user/appdata/audio-transcoder &amp;&amp; curl -fL https://raw.githubusercontent.com/GeiserX/audio-transcode-watcher/v0.9.0/config.example.yaml -o /mnt/user/appdata/audio-transcoder/config.yaml&#xD;
 [br][br]&#xD;
-Every output path in the file must be a folder mapped below. The example writes to /music/alac, /music/mp3 and /music/aac. Remove an output from the file if you do not map its folder.&#xD;
+Every output path in the file must be a folder mapped below. The example writes to /music/alac, /music/mp3 and /music/aac. Remove an output from the file if you do not map its folder. The example also turns on lyrics, which are saved next to the originals: set fetch_lyrics to false, or set Source Audio to read/write.&#xD;
 [br][br]&#xD;
 The image is for amd64 only. More info: https://github.com/GeiserX/audio-transcode-watcher</Overview>
   <Category>MediaApp:Music</Category>
@@ -21,7 +21,7 @@ The image is for amd64 only. More info: https://github.com/GeiserX/audio-transco
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/audio-transcode-watcher.png</Icon>
   <ExtraSearchTerms>audio transcode ffmpeg flac mp3 alac aac music convert</ExtraSearchTerms>
   <Config Name="Config File" Target="/app/config.yaml" Default="/mnt/user/appdata/audio-transcoder/config.yaml" Mode="ro" Description="YAML configuration file. It must exist before the first start (see the overview)." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Source Audio" Target="/music/flac" Default="/mnt/user/Multimedia/Music/FLAC" Mode="ro" Description="Source audio folder. Read-only is enough unless you turn on ReplayGain tags or lyrics in the config file: those write to the source folder, so set it to read/write then." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Source Audio" Target="/music/flac" Default="/mnt/user/Multimedia/Music/FLAC" Mode="ro" Description="Source audio folder. Read-only is enough if fetch_lyrics and replaygain are false in the config file. Both write to this folder, and the example file has fetch_lyrics on: turn it off, or set this folder to read/write." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="ALAC Output" Target="/music/alac" Default="/mnt/user/Multimedia/Music/ALAC" Mode="rw" Description="ALAC output directory" Type="Path" Display="always" Required="false" Mask="false"/>
   <Config Name="MP3 Output" Target="/music/mp3" Default="/mnt/user/Multimedia/Music/MP3" Mode="rw" Description="MP3 output directory" Type="Path" Display="always" Required="false" Mask="false"/>
   <Config Name="AAC Output" Target="/music/aac" Default="/mnt/user/Multimedia/Music/AAC" Mode="rw" Description="AAC output directory" Type="Path" Display="always" Required="false" Mask="false"/>

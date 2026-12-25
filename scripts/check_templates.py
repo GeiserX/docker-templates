@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every Unraid template in this repo names an image people can pull.
+"""Check that every Unraid template in this repo names an image its registry offers.
 
 Usage: python3 scripts/check_templates.py [template.xml ...]
 
@@ -13,6 +13,7 @@ Exit codes:
   1  at least one template breaks a rule
   2  no rule is broken, but a registry did not answer, so something was not checked
 
+The check reads what the registry says about an image. It does not download the layers.
 A registry that does not answer is never reported as success or as a missing tag.
 Only the Python standard library is used, and every request is anonymous.
 """
@@ -47,6 +48,15 @@ ACCEPT = ", ".join(
         "application/vnd.oci.image.manifest.v1+json",
         "application/vnd.docker.distribution.manifest.v2+json",
     ]
+)
+
+
+# The grammar Docker uses for image names. Without it, "name:1.0#x" is looked up as "name:1.0".
+IMAGE = re.compile(
+    r"(?:(?:localhost(?::[0-9]+)?|[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?::[0-9]+)?|[A-Za-z0-9-]+:[0-9]+)/)?"
+    r"[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*(?:/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*)*"
+    r"(?::[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?"
+    r"(?:@sha256:[0-9a-f]{64})?"
 )
 
 
@@ -176,7 +186,7 @@ def docker_hub_tag(repo, tag):
 
 
 def check_image(image):
-    """Raise Broken or Unchecked unless the image can be pulled for linux/amd64."""
+    """Raise Broken or Unchecked unless the registry offers the image for linux/amd64."""
     host, repo, tag, digest = split_image(image)
     registry = Registry(host, repo)
     # With a tag and a digest, Docker pulls the digest, but a tag that is gone is stale too.
@@ -219,8 +229,8 @@ def check_template(path):
     image = images[0] if images else ""
     if not image:
         return [("fail", "no image: <Repository> is missing or empty")]
-    if any(c.isspace() for c in image):
-        return [("fail", f"{image!r}: the image name has a space in it")]
+    if not IMAGE.fullmatch(image):
+        return [("fail", f"{image!r}: not a valid image name")]
 
     problems, results = {}, []
     _, _, tag, digest = split_image(image)

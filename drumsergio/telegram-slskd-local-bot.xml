@@ -21,7 +21,7 @@ The image is for amd64 only. More info: https://github.com/GeiserX/telegram-slsk
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/telegram-slskd-local-bot.png</Icon>
   <ExtraSearchTerms>soulseek slskd music download telegram spotify flac bot</ExtraSearchTerms>
   <Requires>slskd instance, Spotify Developer API credentials, Telegram bot token</Requires>
-  <Config Name="Downloads" Target="/downloads" Default="/mnt/user/Multimedia/Music/Downloads" Mode="rw" Description="Completed downloads folder of slskd. Must be read/write: the bot deletes rejected and finished files here." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Downloads" Target="/downloads" Default="/mnt/user/Multimedia/Music/Downloads" Mode="rw" Description="Completed downloads folder of slskd. Must be read/write: the bot deletes rejected and finished files here. It gets write access to everything in the folder, so use a separate one if slskd also downloads files you want to keep." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Music Output" Target="/music" Default="/mnt/user/Multimedia/Music/FLAC" Mode="rw" Description="Your music library, where the renamed files go" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/telegram-slskd-local-bot" Mode="rw" Description="Download history and wish list. Must be writable by uid 1000." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Bot Token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Telegram bot token from @BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
