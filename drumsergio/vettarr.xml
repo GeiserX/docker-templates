@@ -1,27 +1,35 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>vettarr</Name>
-  <Repository>drumsergio/vettarr:1.0.2</Repository>
+  <Repository>drumsergio/vettarr:1.6.0</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/vettarr</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/vettarr/issues</Support>
   <Project>https://github.com/GeiserX/vettarr</Project>
-  <Overview>vettarr takes a link, a Telegram post, a magnet, a .torrent file or a Seerr request, checks the title against your rules (certification, IMDb parents guide, TMDB genres and keywords, size, seeders, what your library already has) and approves it, holds it for you or refuses it. Approved items go to qBittorrent, Radarr, Sonarr or back to Seerr. Every decision keeps its reasons; shadow mode decides without acting so you can watch it first. Web UI that works from a phone, plus a Telegram bot.&#xD;
+  <Overview>vettarr checks the film and series requests in Seerr against your household's rules: age ratings, genres and keywords. Then it approves the request, declines it, or asks you. Every decision keeps its reasons. You answer in a web page that works on a phone, or through an optional Telegram bot.&#xD;
 [br][br]&#xD;
-One file configures it: /data/config.yaml (copy config.example.yaml from the project and edit it; secrets stay in the container's variables as ${VAR}). The schema is created in the empty Postgres database on the first start and upgraded on every later one.&#xD;
+[b]What it does not do:[/b] it does not hide titles in Jellyfin, and it does not check titles that someone adds directly in Radarr or Sonarr. It sees only the requests that wait for approval in Seerr, so take the Auto-Approve permissions away from the users it should decide for.&#xD;
 [br][br]&#xD;
-[b]Requires:[/b] a PostgreSQL database (the official postgres template works). Telegram, TMDB, Prowlarr, qBittorrent, Radarr, Sonarr and Seerr are each optional and start only when the config names them.&#xD;
+[b]Requires a PostgreSQL 17 database.[/b] The tables are created at the first start and updated by later versions.&#xD;
 [br][br]&#xD;
-Licence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/main/docs/CONFIG.md</Overview>
-  <Category>MediaApp:Video Downloaders:</Category>
+[b]Before the first start,[/b] write /mnt/user/appdata/vettarr/config.yaml. The README has a complete file for a family with Seerr that you can copy and change: https://github.com/GeiserX/vettarr/blob/v1.6.0/README.md#rules-for-seerr-requests Keep keys and passwords in the variables below; the file refers to them as ${NAME}. A variable that the file uses must not be empty.&#xD;
+[br][br]&#xD;
+[b]Set a web password,[/b] or anyone on your network can open the page. In the Unraid terminal, run docker run -it --rm drumsergio/vettarr:1.6.0 vettarr web hash-password and put the line it prints in Web password hash. The file must have the web auth line that uses it, as the README's file does.&#xD;
+[br][br]&#xD;
+[b]Start in shadow mode,[/b] as in the README's file: vettarr records what it would decide and changes nothing in Seerr. Set auto_approve to on in the file when you agree with its decisions.&#xD;
+[br][br]&#xD;
+Other sources and delivery targets are optional and are described in the docs.&#xD;
+[br][br]&#xD;
+Licence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/v1.6.0/docs/CONFIG.md</Overview>
+  <Category>MediaApp:Video Tools:</Category>
   <WebUI>http://[IP]:[PORT:4850]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/vettarr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/vettarr.png</Icon>
-  <ExtraSearchTerms>media triage torrent telegram prowlarr qbittorrent radarr sonarr seerr tmdb imdb parents guide</ExtraSearchTerms>
+  <ExtraSearchTerms>seerr overseerr jellyseerr request approval household family age rating parents guide genre keyword tmdb radarr sonarr telegram</ExtraSearchTerms>
   <Requires>PostgreSQL 17</Requires>
   <Config Name="Web UI Port" Target="4850" Default="4850" Mode="tcp" Description="Web UI port" Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/vettarr" Mode="rw" Description="Holds config.yaml, the Telegram and web sessions, the posters a Telegram source saves and the torrents a post brought" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/vettarr" Mode="rw" Description="Holds config.yaml, the login sessions and saved files. config.yaml must exist before the first start." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Config path" Target="CONFIG_PATH" Default="/data/config.yaml" Mode="" Description="The config file inside the container" Type="Variable" Display="advanced" Required="true" Mask="false"/>
   <Config Name="PostgreSQL Host" Target="POSTGRES_HOST" Default="" Mode="" Description="PostgreSQL hostname or IP" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="PostgreSQL Port" Target="POSTGRES_PORT" Default="5432" Mode="" Description="PostgreSQL port" Type="Variable" Display="advanced" Required="false" Mask="false"/>
@@ -39,6 +47,10 @@ Licence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/main/do
   <Config Name="Radarr API key" Target="RADARR_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${RADARR_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Sonarr API key" Target="SONARR_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${SONARR_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Seerr API key" Target="SEERR_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${SEERR_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
-  <Config Name="Seerr webhook secret" Target="SEERR_WEBHOOK_SECRET" Default="" Mode="" Description="Optional, what Seerr's webhook sends as its Authorization header; referenced from config.yaml as ${SEERR_WEBHOOK_SECRET}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Seerr webhook secret" Target="SEERR_WEBHOOK_SECRET" Default="" Mode="" Description="Optional, at least 16 characters. What Seerr's webhook sends as its Authorization header; referenced from config.yaml as ${SEERR_WEBHOOK_SECRET}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Jellyfin API key" Target="JELLYFIN_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${JELLYFIN_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Google Books API key" Target="GOOGLE_BOOKS_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${GOOGLE_BOOKS_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="AudioBookRequest API key" Target="ABREQ_API_KEY" Default="" Mode="" Description="Optional; referenced from config.yaml as ${ABREQ_API_KEY}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="AudioBookRequest webhook secret" Target="ABREQ_WEBHOOK_SECRET" Default="" Mode="" Description="Optional, at least 16 characters; referenced from config.yaml as ${ABREQ_WEBHOOK_SECRET}" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Timezone" Target="TZ" Default="Europe/Madrid" Mode="" Description="Timezone for logs and schedules" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
