@@ -1,16 +1,16 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>telegram-archive</Name>
+  <Name>Archive-TG</Name>
   <Repository>drumsergio/telegram-archive:9</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/telegram-archive</Registry>
   <Network>bridge</Network>
   <PostArgs>python -m telegram_archive schedule</PostArgs>
   <Privileged>false</Privileged>
-  <Support>https://github.com/GeiserX/Telegram-Archive/issues</Support>
-  <Project>https://github.com/GeiserX/Telegram-Archive</Project>
-  <Overview>Automated Telegram backup service that periodically archives messages and media from your chats, groups, and channels. Uses Telethon for scheduled exports with optional real-time message listening. Supports SQLite or PostgreSQL, media deduplication, and configurable retention.&#xD;
+  <Support>https://github.com/GeiserX/Archive-TG/issues</Support>
+  <Project>https://github.com/GeiserX/Archive-TG</Project>
+  <Overview>Archive-TG (formerly Telegram-Archive). Automated Telegram backup service that periodically archives messages and media from your chats, groups, and channels. Uses Telethon for scheduled exports with optional real-time message listening. Supports SQLite or PostgreSQL, media deduplication, and configurable retention.&#xD;
 [br][br]&#xD;
-This is the backup container. For browsing archived messages, install the [b]Telegram Archive Viewer[/b] container separately.&#xD;
+This is the backup container. For browsing archived messages, install the [b]Archive-TG Viewer[/b] container separately.&#xD;
 [br][br]&#xD;
 [b]Requires Telegram API credentials[/b] from https://my.telegram.org&#xD;
 [br][br]&#xD;
@@ -18,15 +18,15 @@ This is the backup container. For browsing archived messages, install the [b]Tel
 [br]&#xD;
 docker run -it --rm -v /mnt/user/appdata/telegram-archive/session:/data/session -v /mnt/user/appdata/telegram-archive/backups:/data/backups -e TELEGRAM_API_ID=... -e TELEGRAM_API_HASH=... -e TELEGRAM_PHONE=+15550100000 drumsergio/telegram-archive:9 python -m telegram_archive auth&#xD;
 [br][br]&#xD;
-The image runs as UID 1000, and Docker creates a missing folder as root, so create the two folders and chown them to 1000:1000 first. Full walkthrough: https://geiserx.github.io/Telegram-Archive/getting-started/unraid/&#xD;
+The image runs as UID 1000, and Docker creates a missing folder as root, so create the two folders and chown them to 1000:1000 first. Full walkthrough: https://geiserx.github.io/Archive-TG/getting-started/unraid/&#xD;
 [br][br]&#xD;
 [b]Pinned to version 9.[/b] Version 10 is a rewrite and never installs by itself: you move to it by changing the tag.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/Telegram-Archive</Overview>
+More info: https://github.com/GeiserX/Archive-TG</Overview>
   <Category>Backup: Network:Messenger</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/telegram-archive.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/telegram-archive.png</Icon>
-  <ExtraSearchTerms>telegram backup chat messages media archive export</ExtraSearchTerms>
+  <ExtraSearchTerms>archive-tg telegram backup chat messages media archive export</ExtraSearchTerms>
   <Requires>Telegram API credentials from my.telegram.org</Requires>
   <Config Name="Session Data" Target="/data/session" Default="/mnt/user/appdata/telegram-archive/session" Mode="rw" Description="Telethon session storage" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Backups" Target="/data/backups" Default="/mnt/user/appdata/telegram-archive/backups" Mode="rw" Description="Backup data and media files" Type="Path" Display="always" Required="true" Mask="false"/>

@@ -1,25 +1,25 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>telegram-archive-viewer</Name>
+  <Name>Archive-TG-Viewer</Name>
   <Repository>drumsergio/telegram-archive-viewer:9</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/telegram-archive-viewer</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/GeiserX/Telegram-Archive/issues</Support>
-  <Project>https://github.com/GeiserX/Telegram-Archive</Project>
-  <Overview>Read-only web interface for browsing Telegram messages archived by the Telegram Archive backup container. Search messages, view media, and browse chat statistics with optional authentication.&#xD;
+  <Support>https://github.com/GeiserX/Archive-TG/issues</Support>
+  <Project>https://github.com/GeiserX/Archive-TG</Project>
+  <Overview>Archive-TG Viewer (formerly Telegram-Archive Viewer). Read-only web interface for browsing Telegram messages archived by the Archive-TG backup container. Search messages, view media, and browse chat statistics with optional authentication.&#xD;
 [br][br]&#xD;
-[b]Requires the Telegram Archive backup container[/b] to have run at least once. Point the backup paths to the same directories used by the backup container (read-only recommended).&#xD;
+[b]Requires the Archive-TG backup container[/b] to have run at least once. Point the backup paths to the same directories used by the backup container (read-only recommended).&#xD;
 [br][br]&#xD;
 [b]Pinned to version 9.[/b] Keep the viewer on the same major version as the backup container.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/Telegram-Archive</Overview>
+More info: https://github.com/GeiserX/Archive-TG</Overview>
   <Category>Backup: Network:Messenger</Category>
   <WebUI>http://[IP]:[PORT:8000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/telegram-archive-viewer.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/images/telegram-archive.png</Icon>
-  <ExtraSearchTerms>telegram backup viewer chat messages archive browse</ExtraSearchTerms>
-  <Requires>Telegram Archive backup container with existing backup data</Requires>
+  <ExtraSearchTerms>archive-tg telegram backup viewer chat messages archive browse</ExtraSearchTerms>
+  <Requires>Archive-TG backup container with existing backup data</Requires>
   <Config Name="Web UI Port" Target="8000" Default="8000" Mode="tcp" Description="Web viewer port" Type="Port" Display="always" Required="true" Mask="false"/>
   <Config Name="Backups" Target="/data/backups" Default="/mnt/user/appdata/telegram-archive/backups" Mode="rw" Description="Backup data directory, the same one the backup container uses. The SQLite database lives here and the viewer needs write access for its journal files, even though it never changes a message. Read-only works only with PostgreSQL." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Username" Target="VIEWER_USERNAME" Default="" Mode="" Description="Web viewer login username (empty = no auth)" Type="Variable" Display="always" Required="false" Mask="false"/>
