@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>akou</Name>
-  <Repository>drumsergio/akou:1.0.0</Repository>
+  <Repository>drumsergio/akou:1.9.0</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/akou</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -28,4 +28,6 @@ The image tag is the akou version; there is no latest tag. For a GPU use the -cu
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/akou/data" Mode="rw" Description="Settings, API keys and jobs" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Models" Target="/models" Default="/mnt/user/appdata/akou/models" Mode="rw" Description="Speech models, downloaded on first use (about 3 GB)" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Behind proxy" Target="AKOU_BEHIND_PROXY" Default="true" Mode="" Description="Must be true for akou to listen on the network. It has no TLS of its own: keep it on your LAN or put a TLS proxy in front." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Bazarr endpoint" Target="AKOU_BAZARR" Default="false" Mode="" Description="Set to true to let Bazarr use akou as its Whisper provider. See the docs before you turn it on." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Wyoming (Home Assistant)" Target="AKOU_WYOMING" Default="false" Mode="" Description="Set to true to serve Home Assistant speech-to-text over Wyoming on container port 10300. You must also add a TCP port mapping for 10300." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
