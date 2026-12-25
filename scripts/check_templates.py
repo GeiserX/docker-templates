@@ -199,7 +199,10 @@ def check_image(image):
 def check_template(path):
     """Return a list of (level, message). Levels: ok, fail, unchecked, excepted."""
     try:
-        root = ET.parse(path).getroot()
+        text = path.read_bytes()
+        if b"<!DOCTYPE" in text or b"<!ENTITY" in text:
+            return [("fail", "has a DOCTYPE or an entity, which Unraid templates do not use")]
+        root = ET.fromstring(text)
     except (ET.ParseError, UnicodeError, ValueError) as exc:
         return [("fail", f"not valid XML: {exc}")]
     except OSError as exc:
@@ -210,15 +213,20 @@ def check_template(path):
         return [("ok", "maintainer profile, no image")]
     if root.tag != "Container":
         return [("fail", f"root element is <{root.tag}>, expected <Container>")]
-    image = (root.findtext("Repository") or "").strip()
+    images = [(element.text or "").strip() for element in root.iter("Repository")]
+    if len(images) > 1:
+        return [("fail", f"{len(images)} <Repository> elements, expected one")]
+    image = images[0] if images else ""
     if not image:
         return [("fail", "no image: <Repository> is missing or empty")]
+    if any(c.isspace() for c in image):
+        return [("fail", f"{image!r}: the image name has a space in it")]
 
     problems, results = {}, []
-    tag = split_image(image)[2]
-    if not tag:
+    _, _, tag, digest = split_image(image)
+    if not tag and not digest:
         problems["tag"] = f"{image}: no tag. Pin a released version."
-    elif tag == "latest":
+    elif tag.lower() == "latest":
         problems["tag"] = f"{image}: uses `latest`. Pin a released version."
     try:
         check_image(image)
