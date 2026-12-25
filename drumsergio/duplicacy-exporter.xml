@@ -1,15 +1,17 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>duplicacy-exporter</Name>
-  <Repository>ghcr.io/geiserx/duplicacy-exporter:latest</Repository>
-  <Registry>https://github.com/GeiserX/duplicacy-exporter/pkgs/container/duplicacy-exporter</Registry>
+  <Repository>drumsergio/duplicacy-exporter:0.8.0</Repository>
+  <Registry>https://hub.docker.com/r/drumsergio/duplicacy-exporter</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/GeiserX/duplicacy-exporter/issues</Support>
   <Project>https://github.com/GeiserX/duplicacy-exporter</Project>
-  <Overview>Prometheus exporter for Duplicacy backup metrics. Provides real-time progress, speed, and post-run summaries for Grafana dashboards. Supports Duplicacy CLI (via Docker log tailing or file monitoring) and Duplicacy Web UI (via webhook).&#xD;
+  <Overview>Prometheus exporter for Duplicacy backup metrics: live progress, speed and a summary after each run, ready for Grafana. Works with the Duplicacy CLI (it reads a container's log or a log file) and with the Duplicacy Web UI (webhook).&#xD;
 [br][br]&#xD;
-Tiny Alpine image (~30 MB). Three collection modes: log_tail (Docker socket), log_file (file path), or webhook (HTTP push).&#xD;
+[b]Two modes:[/b] log_tail reads the log of the container named below through the Docker socket, or a log file if you set Log File. webhook receives the report the Duplicacy Web UI sends to /webhook.&#xD;
+[br][br]&#xD;
+[b]Security:[/b] the metrics port has no login, so keep it on your LAN. Access to the Docker socket gives control of Docker, even when it is mapped read-only. Remove that mapping if you use a log file or the webhook.&#xD;
 [br][br]&#xD;
 More info: https://github.com/GeiserX/duplicacy-exporter</Overview>
   <Category>Backup: Tools:Monitoring</Category>
@@ -17,10 +19,13 @@ More info: https://github.com/GeiserX/duplicacy-exporter</Overview>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/duplicacy-exporter.png</Icon>
   <ExtraSearchTerms>duplicacy prometheus grafana metrics backup monitoring exporter</ExtraSearchTerms>
   <Config Name="Metrics Port" Target="9750" Default="9750" Mode="tcp" Description="Prometheus metrics and webhook endpoint port" Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Docker Socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Docker socket for log tailing mode (read-only)" Type="Path" Display="always" Required="false" Mask="false"/>
-  <Config Name="Log Directory" Target="/logs" Default="/mnt/user/appdata/duplicacy/logs" Mode="ro" Description="Log file directory for log_file mode (read-only)" Type="Path" Display="always" Required="false" Mask="false"/>
-  <Config Name="Mode" Target="MODE" Default="log_tail" Mode="" Description="Collection mode: log_tail, log_file, or webhook" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Docker Socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Needed only for log_tail mode without a log file" Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Log Directory" Target="/logs" Default="/mnt/user/appdata/duplicacy/logs" Mode="ro" Description="Folder with the Duplicacy log, if you set Log File" Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/duplicacy-exporter" Mode="rw" Description="Keeps the last metrics and the log position across restarts" Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Mode" Target="MODE" Default="log_tail" Mode="" Description="Collection mode: log_tail or webhook" Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Container Name" Target="DOCKER_CONTAINER_NAME" Default="duplicacy-cli-cron" Mode="" Description="Container name to tail logs from (log_tail mode)" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Machine Name" Target="MACHINE_NAME" Default="" Mode="" Description="Machine identifier label for metrics" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Log File" Target="LOG_FILE" Default="" Mode="" Description="Log file to read instead of a container log, as a path inside the container (e.g. /logs/duplicacy.log). Mode must be log_tail." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Machine Name" Target="MACHINE_NAME" Default="" Mode="" Description="Machine label for the metrics. Set it in log_tail mode, or the backup metrics do not appear." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Snapshot ID" Target="SNAPSHOT_ID" Default="" Mode="" Description="Snapshot ID label, if the log does not name one" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Replay Hours" Target="REPLAY_HOURS" Default="25" Mode="" Description="Hours of Docker log history to replay on startup" Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

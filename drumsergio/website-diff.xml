@@ -1,21 +1,23 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>website-diff</Name>
-  <Repository>drumsergio/website-diff:latest</Repository>
-  <Registry>https://hub.docker.com/r/drumsergio/website-diff</Registry>
+  <Repository>drumsergio/wayback-diff:1.1.1</Repository>
+  <Registry>https://hub.docker.com/r/drumsergio/wayback-diff</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/GeiserX/Website-Diff/issues</Support>
-  <Project>https://github.com/GeiserX/Website-Diff</Project>
-  <Overview>Intelligent web page comparison tool with Wayback Machine support, visual regression testing, and significance scoring. Compares two URLs and detects meaningful differences with automatic Wayback Machine artifact cleaning.&#xD;
+  <Support>https://github.com/GeiserX/Wayback-Diff/issues</Support>
+  <Project>https://github.com/GeiserX/Wayback-Diff</Project>
+  <Overview>Compares two web pages and reports the differences that matter. Made to check a restored page against its Wayback Machine copy: it removes what the Wayback Machine adds before it compares. The project is now called Wayback-Diff.&#xD;
 [br][br]&#xD;
-Features multi-browser visual comparison, markdown report generation, site-wide crawling, and CI/CD-ready exit codes.&#xD;
+[b]Before the first start,[/b] switch to Advanced View and put your two addresses in Post Arguments, in place of the two example.com ones. It runs once, writes a Markdown report to the output folder and stops. Start it again to compare again.&#xD;
 [br][br]&#xD;
-More info: https://github.com/GeiserX/Website-Diff</Overview>
+An exit code of 0 means no differences, 1 means small differences or an error, and 2 means significant differences. The screenshot comparison (--visual) does not work in this image, because it has no browser.&#xD;
+[br][br]&#xD;
+The image is for amd64 only. More info: https://github.com/GeiserX/Wayback-Diff</Overview>
   <Category>Tools:</Category>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/website-diff.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/GeiserX/docker-templates/master/drumsergio/images/website-diff.png</Icon>
-  <ExtraSearchTerms>website diff compare wayback machine visual regression html</ExtraSearchTerms>
-  <PostArgs>https://example.com/old https://example.com/new</PostArgs>
-  <Config Name="Output Directory" Target="/output" Default="/mnt/user/appdata/website-diff/output" Mode="rw" Description="Directory to store diff reports and screenshots" Type="Path" Display="always" Required="true" Mask="false"/>
+  <ExtraSearchTerms>website diff compare wayback machine html report</ExtraSearchTerms>
+  <PostArgs>https://web.archive.org/web/2023/https://example.com/ https://example.com/ --markdown --report-dir /output</PostArgs>
+  <Config Name="Output Directory" Target="/output" Default="/mnt/user/appdata/website-diff/output" Mode="rw" Description="Folder for the reports" Type="Path" Display="always" Required="true" Mask="false"/>
 </Container>
