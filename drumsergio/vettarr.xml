@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>vettarr</Name>
-  <Repository>drumsergio/vettarr:1.6.0</Repository>
+  <Repository>drumsergio/vettarr:1.7.0</Repository>
   <Registry>https://hub.docker.com/r/drumsergio/vettarr</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -13,15 +13,15 @@
 [br][br]&#xD;
 [b]Requires a PostgreSQL 17 database.[/b] The tables are created at the first start and updated by later versions.&#xD;
 [br][br]&#xD;
-[b]Before the first start,[/b] write /mnt/user/appdata/vettarr/config.yaml. The README has a complete file for a family with Seerr that you can copy and change: https://github.com/GeiserX/vettarr/blob/v1.6.0/README.md#rules-for-seerr-requests Keep keys and passwords in the variables below; the file refers to them as ${NAME}. A variable that the file uses must not be empty.&#xD;
+[b]Before the first start,[/b] write /mnt/user/appdata/vettarr/config.yaml. The README has a complete file for a family with Seerr that you can copy and change: https://github.com/GeiserX/vettarr/blob/v1.7.0/README.md#rules-for-seerr-requests Keep keys and passwords in the variables below; the file refers to them as ${NAME}. A variable that the file uses must not be empty.&#xD;
 [br][br]&#xD;
-[b]Set a web password,[/b] or anyone on your network can open the page. In the Unraid terminal, run docker run -it --rm drumsergio/vettarr:1.6.0 vettarr web hash-password and put the line it prints in Web password hash. The file must have the web auth line that uses it, as the README's file does.&#xD;
+[b]Set a web password,[/b] or anyone on your network can open the page. In the Unraid terminal, run docker run -it --rm drumsergio/vettarr:1.7.0 vettarr web hash-password and put the line it prints in Web password hash. The file must have the web auth line that uses it, as the README's file does.&#xD;
 [br][br]&#xD;
 [b]Start in shadow mode,[/b] as in the README's file: vettarr records what it would decide and changes nothing in Seerr. Set auto_approve to on in the file when you agree with its decisions.&#xD;
 [br][br]&#xD;
 Other sources and delivery targets are optional and are described in the docs.&#xD;
 [br][br]&#xD;
-Licence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/v1.6.0/docs/CONFIG.md</Overview>
+Licence AGPL-3.0-or-later. Docs: https://github.com/GeiserX/vettarr/blob/v1.7.0/docs/CONFIG.md</Overview>
   <Category>MediaApp:Video Tools:</Category>
   <WebUI>http://[IP]:[PORT:4850]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/GeiserX/docker-templates/main/drumsergio/vettarr.xml</TemplateURL>
