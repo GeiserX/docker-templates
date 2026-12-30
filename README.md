@@ -27,7 +27,7 @@ https://github.com/GeiserX/docker-templates
 | [Audio Transcode Watcher](https://github.com/GeiserX/audio-transcode-watcher) | `drumsergio/audio-transcoder` | FFmpeg audio transcoding (FLAC to ALAC/MP3/AAC) |
 | [CashPilotClub](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot` | Passive income orchestrator (UI) |
 | [CashPilotClub Worker](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot-worker` | Passive income container manager (worker) |
-| [CashPilotClub Socket Proxy](https://github.com/GeiserX/CashPilot) | `codeswhat/sockguard` | Filtered Docker socket for the CashPilotClub worker (install before the worker) |
+| [CashPilotClub Socket Proxy](https://github.com/GeiserX/CashPilot) | `drumsergio/cashpilot-socket-proxy` | Filtered Docker socket for the CashPilotClub worker (install before the worker) |
 | [Way-CMS](https://github.com/GeiserX/Way-CMS) | `drumsergio/way-cms` | Editor for the files of a static website, with live preview |
 | [Paperless Telegram Bot](https://github.com/GeiserX/paperless-telegram-bot) | `drumsergio/paperless-telegram-bot` | Telegram bot for Paperless-NGX |
 | [Quality Gate Encoder](https://github.com/GeiserX/quality-gate-encoder) (formerly Jellyfin Encoder) | `drumsergio/quality-gate-encoder` | Video transcoding for Jellyfin with HW acceleration |
